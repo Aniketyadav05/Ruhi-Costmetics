@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans);
+  
+  /* Overwrite default colors to strictly enforce Arctic Mint */
+  --color-bg: var(--c-bg);
+  --color-bg-sec: var(--c-bg-sec);
+  --color-nav: var(--c-nav);
+  --color-surface: var(--c-surface);
+  --color-elevated: var(--c-elevated);
+  --color-modal: var(--c-modal);
+  --color-hover: var(--c-hover);
+  --color-active: var(--c-active);
+
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-active: var(--c-primary-active);
+  --color-soft-primary: var(--c-soft-primary);
+  --color-accent: var(--c-accent);
+  --color-muted-accent: var(--c-muted-accent);
+
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+  --color-info: var(--c-info);
+
+  --color-text: var(--c-text);
+  --color-text-sec: var(--c-text-sec);
+  --color-text-muted: var(--c-text-muted);
+  --color-text-disabled: var(--c-text-disabled);
+
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-divider: var(--c-divider);
+
+  --color-input: var(--c-input-bg);
+  --color-input-border: var(--c-input-border);
+  
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-full: var(--r-full);
+}
+
+:root {
+  /* Surfaces */
+  --c-bg:        #F4FBFB;
+  --c-bg-sec:    #EDF6F5;
+  --c-nav:       #E7F1F0;
+  --c-surface:   #FFFFFF;
+  --c-elevated:  #FAFEFD;
+  --c-modal:     #FFFFFF;
+  --c-hover:     #E3F0EE;
+  --c-active:    #D4E6E3;
+
+  /* Primary */
+  --c-primary:        #5DAFA4;
+  --c-primary-hover:  #74C2B8;
+  --c-primary-active: #4C988D;
+  --c-soft-primary:   #BDE3DD;
+  --c-accent:         #4D7777;
+  --c-muted-accent:   #7C9995;
+
+  /* Semantic */
+  --c-success: #5DAA7F;
+  --c-warning: #C79C53;
+  --c-danger:  #C16868;
+  --c-info:    #6C98C0;
+
+  /* Text */
+  --c-text:          #1D2525;
+  --c-text-sec:      #4D5E5C;
+  --c-text-muted:    #7A8C8A;
+  --c-text-disabled: #A0AEAC;
+
+  /* Borders */
+  --c-border:       #D7E5E3;
+  --c-border-strong: #C7D7D5;
+  --c-divider:      rgba(0,0,0,0.06);
+
+  /* Inputs */
+  --c-input-bg:     #FFFFFF;
+  --c-input-border: #D0DFDD;
+  --c-input-focus:  #5DAFA4;
+
+  /* Shadow */
+  --c-shadow: rgba(0,0,0,0.04);
+
+  /* Radius */
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  14px;
+  --r-xl:  20px;
+  --r-full: 9999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-sans: 'DM Sans', 'Inter', sans-serif;
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+
+  /* Transitions */
+  --t-fast:   120ms ease;
+  --t-normal: 200ms ease;
+  --t-slow:   320ms ease;
+}
+
+[data-theme="dark"] {
+  --c-bg:        #101617;
+  --c-bg-sec:    #141C1D;
+  --c-nav:       #161F20;
+  --c-surface:   #1B2425;
+  --c-elevated:  #222E2F;
+  --c-modal:     #1F292A;
+  --c-hover:     #2A3738;
+  --c-active:    #344445;
+
+  --c-primary:        #7CC9BE;
+  --c-primary-hover:  #95D8CF;
+  --c-primary-active: #65B7AB;
+  --c-soft-primary:   #B6E8E1;
+  --c-accent:         #D8F3EF;
+  --c-muted-accent:   #5A807A;
+
+  --c-success: #7CC9A2;
+  --c-warning: #D7B26D;
+  --c-danger:  #CF7A7A;
+  --c-info:    #8AB8D9;
+
+  --c-text:          #F4FFFF;
+  --c-text-sec:      #D2E3E1;
+  --c-text-muted:    #9BB1AE;
+  --c-text-disabled: #667877;
+
+  --c-border:       #2B393A;
+  --c-border-strong: #3B4A4B;
+  --c-divider:      rgba(255,255,255,0.06);
+
+  --c-input-bg:     #202A2B;
+  --c-input-border: #3B4A4B;
+  --c-input-focus:  #7CC9BE;
+
+  --c-shadow: rgba(0,0,0,0.22);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    margin: 0;
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+  
+  *, *::before, *::after {
+    transition:
+      background-color var(--t-slow),
+      border-color     var(--t-slow),
+      color            200ms ease;
+  }
+}
+
+@layer utilities {
+  .theme-transition {
+    /* Global transition is now handled in the base layer, keeping class for component compat */
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Base button press behavior */
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button {
+  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--c-surface) 25%, var(--c-elevated) 50%, var(--c-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: 2px;
+}
